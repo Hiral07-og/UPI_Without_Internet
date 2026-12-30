@@ -48,7 +48,10 @@ public class SettlementService {
         if (amount.signum() <= 0) {
             throw new IllegalArgumentException("Amount must be positive");
         }
-
+        if (sender.getVpa().equalsIgnoreCase(receiver.getVpa())) {
+            throw new IllegalArgumentException(
+                    "Sender and receiver cannot be the same");
+        }
         if (sender.getBalance().compareTo(amount) < 0) {
             log.warn("Insufficient balance: {} has ₹{}, tried to send ₹{}",
                     sender.getVpa(), sender.getBalance(), amount);
